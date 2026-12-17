@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-AO">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Acesso · Sistema Salarial Angola</title>
+<link rel="stylesheet" href="../estilo/login.css">
+</head>
+<body>
+
+<div class="bg-grid" id="bgGrid"></div>
+
+<div class="ledger-shell">
+
+    <div class="wrapper" id="wrapper">
+
+        <span class="bg-pane bg-pane-1"></span>
+        <span class="bg-pane bg-pane-2"></span>
+
+        <div class="brand-center">
+            <div class="brand-icon">
+                <svg viewBox="0 0 32 32" fill="none">
+                    <rect x="5" y="14" width="5" height="13" rx="1" fill="rgba(59,130,246,0.18)" stroke="#3b82f6" stroke-width="1.4"/>
+                    <rect x="13.5" y="8" width="5" height="19" rx="1" fill="rgba(59,130,246,0.28)" stroke="#3b82f6" stroke-width="1.4"/>
+                    <rect x="22" y="3" width="5" height="24" rx="1" fill="rgba(59,130,246,0.4)" stroke="#3b82f6" stroke-width="1.4"/>
+                </svg>
+            </div>
+        </div>
+
+        <!-- ============ FORM: ENTRAR ============ -->
+        <div class="form-box entrar">
+            <div class="form-header anim" style="--i:0">
+                <div class="brand-tag">Sistema Salarial · Angola</div>
+                <h2>Acesso seguro</h2>
+                <p class="form-sub">Entre com as suas credenciais</p>
+            </div>
+
+            <form id="formEntrar" method="POST" action="../php/autenticar.php" autocomplete="off">
+
+                <div class="input-box anim" style="--i:1">
+                    <input type="text" name="utilizador" id="entrarUser" required
+                           autocomplete="username" />
+                    <label for="entrarUser">Utilizador</label>
+                    <i class="input-icon">
+                        <svg viewBox="0 0 20 20" fill="none"><circle cx="10" cy="6" r="3.5" stroke="currentColor" stroke-width="1.5"/><path d="M3 18c0-3.87 3.13-7 7-7s7 3.13 7 7" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                    </i>
+                </div>
+
+                <div class="input-box anim" style="--i:2">
+                    <input type="password" name="senha" id="entrarPass" required
+                           autocomplete="current-password" />
+                    <label for="entrarPass">Palavra-passe</label>
+                    <i class="input-icon icon-toggle" data-target="entrarPass">
+                        <svg viewBox="0 0 20 20" fill="none"><path d="M2 10s3-6 8-6 8 6 8 6-3 6-8 6-8-6-8-6z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+                    </i>
+                </div>
+
+                <div class="role-select anim" style="--i:3">
+                    <label class="role-opt">
+                        <input type="radio" name="perfil" value="admin" checked>
+                        <span>Administrador</span>
+                    </label>
+                    <label class="role-opt">
+                        <input type="radio" name="perfil" value="consultor">
+                        <span>Consultor</span>
+                    </label>
+                </div>
+
+                <div class="error-msg hidden anim" id="erroEntrar" style="--i:3">
+                    <svg viewBox="0 0 16 16" fill="none" width="13" height="13"><circle cx="8" cy="8" r="7" stroke="#f87171" stroke-width="1.5"/><line x1="8" y1="5" x2="8" y2="9" stroke="#f87171" stroke-width="1.5" stroke-linecap="round"/><circle cx="8" cy="11.5" r="0.8" fill="#f87171"/></svg>
+                    <span id="erroEntrarTexto">Credenciais inválidas.</span>
+                </div>
+
+                <button type="submit" class="btn anim" style="--i:4" id="btnEntrar">
+                    <span class="btn-label">
+                        <svg viewBox="0 0 20 20" fill="none" width="15" height="15"><path d="M3 10h14M13 6l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        Entrar no sistema
+                    </span>
+                    <span class="spinner hidden"></span>
+                </button>
+
+                <div class="switch-link anim" style="--i:5">
+                    <p>Sem conta? <a href="#" id="irRegisto">Solicitar acesso</a></p>
+                </div>
+            </form>
+        </div>
+
+        <!-- ============ INFO: ENTRAR ============ -->
+        <div class="info-text entrar">
+            <div class="info-badge">Plataforma financeira</div>
+            <h2>Folha<br/>de<br/>Pagamento</h2>
+            <p>Cálculo de salários líquidos, INSS e IRT com precisão e conformidade fiscal angolana.</p>
+            <div class="info-stats">
+                <div class="stat"><span class="stat-n">100%</span><span class="stat-l">Conforme AGT</span></div>
+                <div class="stat-div"></div>
+                <div class="stat"><span class="stat-n">12</span><span class="stat-l">Escalões IRT</span></div>
+                <div class="stat-div"></div>
+                <div class="stat"><span class="stat-n">24/7</span><span class="stat-l">Disponível</span></div>
+            </div>
+        </div>
+
+        <!-- ============ FORM: REGISTO ============ -->
+        <div class="form-box registo">
+            <div class="form-header anim" style="--i:0">
+                <div class="brand-tag">Sistema Salarial · Angola</div>
+                <h2>Solicitar acesso</h2>
+                <p class="form-sub">Crie a sua conta de consultor</p>
+            </div>
+
+            <form id="formRegisto" method="POST" action="../php/registar.php" autocomplete="off">
+
+                <div class="input-box anim" style="--i:1">
+                    <input type="text" name="nome_completo" id="regNome" required />
+                    <label for="regNome">Nome completo</label>
+                </div>
+
+                <div class="input-box anim" style="--i:2">
+                    <input type="text" name="utilizador" id="regUser" required />
+                    <label for="regUser">Nome de utilizador</label>
+                </div>
+
+                <div class="input-box anim" style="--i:3">
+                    <input type="email" name="email" id="regEmail" required />
+                    <label for="regEmail">E-mail profissional</label>
+                </div>
+
+                <div class="input-box anim" style="--i:4">
+                    <input type="password" name="senha" id="regPass" required autocomplete="new-password" />
+                    <label for="regPass">Palavra-passe</label>
+                    <i class="input-icon icon-toggle" data-target="regPass">
+                        <svg viewBox="0 0 20 20" fill="none"><path d="M2 10s3-6 8-6 8 6 8 6-3 6-8 6-8-6-8-6z" stroke="currentColor" stroke-width="1.5"/><circle cx="10" cy="10" r="2.5" stroke="currentColor" stroke-width="1.5"/></svg>
+                    </i>
+                </div>
+
+                <div class="success-msg hidden anim" id="msgRegisto" style="--i:4"></div>
+
+                <button type="submit" class="btn anim" style="--i:5" id="btnRegisto">
+                    <span class="btn-label">
+                        <svg viewBox="0 0 20 20" fill="none" width="15" height="15"><circle cx="10" cy="10" r="8" stroke="currentColor" stroke-width="1.5"/><line x1="10" y1="6" x2="10" y2="14" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><line x1="6" y1="10" x2="14" y2="10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+                        Criar conta
+                    </span>
+                    <span class="spinner hidden"></span>
+                </button>
+
+                <div class="switch-link anim" style="--i:6">
+                    <p>Já tem conta? <a href="#" id="irEntrar">Entrar</a></p>
+                </div>
+            </form>
+        </div>
+
+        <!-- ============ INFO: REGISTO ============ -->
+        <div class="info-text registo">
+            <div class="info-badge">Novo acesso</div>
+            <h2>Junte-<br/>se à<br/>equipa</h2>
+            <p>Registe-se como consultor e comece a processar folhas de pagamento com segurança e rastreabilidade total.</p>
+            <div class="info-stats">
+                <div class="stat"><span class="stat-n">+30</span><span class="stat-l">Empresas</span></div>
+                <div class="stat-div"></div>
+                <div class="stat"><span class="stat-n">Free</span><span class="stat-l">Período teste</span></div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="demo-hint">
+        <span class="demo-label">Demo local</span>
+        <span>Utilizador: <code>admin</code> · Senha: <code>admin123</code></span>
+    </div>
+
+    <div class="lc-footer">© 2026 Sistema Salarial Angola · INSS &amp; IRT · Desenvolvido por ARS</div>
+</div>
+
+<script src="login.js"></script>
+</body>
+</html>
